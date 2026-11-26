@@ -1,0 +1,236 @@
+{
+ "mode": "mock",
+ "sim_time_s": 111.4,
+ "frames_processed": 275,
+ "markers": 24,
+ "plants_flagged": 22,
+ "detections_csv": "detections_20261126_203523.csv",
+ "markers_list": [
+  {
+   "plant_id": 19,
+   "label": "aphid",
+   "conf": 0.7,
+   "hits": 1,
+   "x": -4.477,
+   "y": -3.527,
+   "t": 11.088
+  },
+  {
+   "plant_id": 41,
+   "label": "pink_bollworm",
+   "conf": 0.76,
+   "hits": 1,
+   "x": -2.097,
+   "y": -2.54,
+   "t": 13.136
+  },
+  {
+   "plant_id": 6,
+   "label": "aphid",
+   "conf": 0.76,
+   "hits": 1,
+   "x": -1.469,
+   "y": -4.539,
+   "t": 13.648
+  },
+  {
+   "plant_id": 26,
+   "label": "pink_bollworm",
+   "conf": 0.74,
+   "hits": 1,
+   "x": -0.324,
+   "y": -3.52,
+   "t": 14.416
+  },
+  {
+   "plant_id": 27,
+   "label": "pink_bollworm",
+   "conf": 0.76,
+   "hits": 1,
+   "x": 0.276,
+   "y": -3.493,
+   "t": 14.928
+  },
+  {
+   "plant_id": 10,
+   "label": "aphid",
+   "conf": 0.81,
+   "hits": 1,
+   "x": 0.931,
+   "y": -4.482,
+   "t": 15.184
+  },
+  {
+   "plant_id": 30,
+   "label": "aphid",
+   "conf": 0.76,
+   "hits": 1,
+   "x": 2.061,
+   "y": -3.49,
+   "t": 15.952
+  },
+  {
+   "plant_id": 88,
+   "label": "bollworm",
+   "conf": 0.99,
+   "hits": 20,
+   "x": 4.533,
+   "y": -0.484,
+   "t": 25.424
+  },
+  {
+   "plant_id": 50,
+   "label": "bollworm",
+   "conf": 0.99,
+   "hits": 9,
+   "x": 3.35,
+   "y": -2.488,
+   "t": 26.704
+  },
+  {
+   "plant_id": 62,
+   "label": "bollworm",
+   "conf": 0.99,
+   "hits": 11,
+   "x": -0.264,
+   "y": -1.52,
+   "t": 29.52
+  },
+  {
+   "plant_id": 79,
+   "label": "bollworm",
+   "conf": 0.99,
+   "hits": 14,
+   "x": -0.925,
+   "y": -0.492,
+   "t": 29.776
+  },
+  {
+   "plant_id": 77,
+   "label": "pink_bollworm",
+   "conf": 0.76,
+   "hits": 1,
+   "x": -2.131,
+   "y": -0.492,
+   "t": 42.064
+  },
+  {
+   "plant_id": 96,
+   "label": "bollworm",
+   "conf": 0.99,
+   "hits": 15,
+   "x": -1.508,
+   "y": 0.482,
+   "t": 42.576
+  },
+  {
+   "plant_id": 101,
+   "label": "pink_bollworm",
+   "conf": 0.73,
+   "hits": 1,
+   "x": 1.508,
+   "y": 0.472,
+   "t": 44.624
+  },
+  {
+   "plant_id": 160,
+   "label": "bollworm",
+   "conf": 0.99,
+   "hits": 18,
+   "x": 4.488,
+   "y": 3.46,
+   "t": 54.352
+  },
+  {
+   "plant_id": 136,
+   "label": "pink_bollworm",
+   "conf": 0.78,
+   "hits": 1,
+   "x": 0.913,
+   "y": 2.487,
+   "t": 57.424
+  },
+  {
+   "plant_id": 153,
+   "label": "aphid",
+   "conf": 0.8,
+   "hits": 1,
+   "x": 0.277,
+   "y": 3.466,
+   "t": 57.936
+  },
+  {
+   "plant_id": 96,
+   "label": "aphid",
+   "conf": 0.64,
+   "hits": 1,
+   "x": -1.508,
+   "y": 0.482,
+   "t": 60.752
+  },
+  {
+   "plant_id": 144,
+   "label": "aphid",
+   "conf": 0.75,
+   "hits": 1,
+   "x": -5.132,
+   "y": 3.537,
+   "t": 66.384
+  },
+  {
+   "plant_id": 147,
+   "label": "bollworm",
+   "conf": 0.99,
+   "hits": 5,
+   "x": -3.251,
+   "y": 3.508,
+   "t": 70.224
+  },
+  {
+   "plant_id": 148,
+   "label": "pink_bollworm",
+   "conf": 0.81,
+   "hits": 2,
+   "x": -2.661,
+   "y": 3.509,
+   "t": 70.48
+  },
+  {
+   "plant_id": 147,
+   "label": "pink_bollworm",
+   "conf": 0.81,
+   "hits": 4,
+   "x": -3.251,
+   "y": 3.508,
+   "t": 70.992
+  },
+  {
+   "plant_id": 151,
+   "label": "bollworm",
+   "conf": 0.99,
+   "hits": 8,
+   "x": -0.924,
+   "y": 3.48,
+   "t": 71.76
+  },
+  {
+   "plant_id": 178,
+   "label": "pink_bollworm",
+   "conf": 0.74,
+   "hits": 1,
+   "x": 4.52,
+   "y": 4.521,
+   "t": 75.344
+  }
+ ],
+ "ground_truth": {
+  "infested_plants": 22,
+  "found": 22,
+  "missed": 0,
+  "false_plants": 0,
+  "recall": 1.0,
+  "precision": 1.0,
+  "label_accuracy_on_found": 1.0,
+  "mean_geotag_error_m": 0.107
+ }
+}

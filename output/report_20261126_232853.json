@@ -1,0 +1,361 @@
+{
+ "mode": "esp32-live",
+ "sim_time_s": 111.4,
+ "frames_processed": 258,
+ "markers": 39,
+ "plants_flagged": 18,
+ "detections_csv": "detections_20261126_232853.csv",
+ "markers_list": [
+  {
+   "plant_id": null,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.586,
+   "hits": 2,
+   "x": -7.849,
+   "y": -5.398,
+   "t": 6.736
+  },
+  {
+   "plant_id": 0,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.543,
+   "hits": 1,
+   "x": -5.086,
+   "y": -4.538,
+   "t": 12.032
+  },
+  {
+   "plant_id": 1,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.668,
+   "hits": 1,
+   "x": -4.528,
+   "y": -4.481,
+   "t": 12.656
+  },
+  {
+   "plant_id": 45,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.5,
+   "hits": 1,
+   "x": 0.299,
+   "y": -2.534,
+   "t": 29.752
+  },
+  {
+   "plant_id": 39,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.5,
+   "hits": 1,
+   "x": -3.286,
+   "y": -2.491,
+   "t": 32.256
+  },
+  {
+   "plant_id": null,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.5,
+   "hits": 1,
+   "x": -6.96,
+   "y": -2.502,
+   "t": 36.312
+  },
+  {
+   "plant_id": null,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.586,
+   "hits": 1,
+   "x": -6.788,
+   "y": -1.587,
+   "t": 37.864
+  },
+  {
+   "plant_id": null,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.5,
+   "hits": 1,
+   "x": -6.01,
+   "y": -0.562,
+   "t": 40.056
+  },
+  {
+   "plant_id": 83,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.668,
+   "hits": 1,
+   "x": 1.48,
+   "y": -0.515,
+   "t": 45.688
+  },
+  {
+   "plant_id": null,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.586,
+   "hits": 1,
+   "x": 6.072,
+   "y": -0.934,
+   "t": 49.088
+  },
+  {
+   "plant_id": null,
+   "label": "TOMATO NEED MORE WATER",
+   "conf": 0.508,
+   "hits": 1,
+   "x": 6.69,
+   "y": 0.696,
+   "t": 51.568
+  },
+  {
+   "plant_id": null,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.781,
+   "hits": 2,
+   "x": 7.361,
+   "y": 2.013,
+   "t": 52.184
+  },
+  {
+   "plant_id": null,
+   "label": "COTTON BOLLWORM PEST",
+   "conf": 0.59,
+   "hits": 1,
+   "x": 6.183,
+   "y": 1.207,
+   "t": 53.456
+  },
+  {
+   "plant_id": null,
+   "label": "COTTON FUNGI MACROSPORA",
+   "conf": 0.531,
+   "hits": 1,
+   "x": 6.585,
+   "y": 2.609,
+   "t": 54.104
+  },
+  {
+   "plant_id": null,
+   "label": "COTTON FUNGI MACROSPORA",
+   "conf": 0.699,
+   "hits": 1,
+   "x": 5.993,
+   "y": 2.138,
+   "t": 54.104
+  },
+  {
+   "plant_id": null,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.531,
+   "hits": 1,
+   "x": 5.637,
+   "y": 1.429,
+   "t": 54.104
+  },
+  {
+   "plant_id": null,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.824,
+   "hits": 1,
+   "x": 6.012,
+   "y": 3.281,
+   "t": 54.416
+  },
+  {
+   "plant_id": null,
+   "label": "COTTON HEALTHY LEAF",
+   "conf": 0.621,
+   "hits": 1,
+   "x": 5.42,
+   "y": 1.983,
+   "t": 54.416
+  },
+  {
+   "plant_id": null,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.887,
+   "hits": 1,
+   "x": 5.633,
+   "y": 3.103,
+   "t": 54.72
+  },
+  {
+   "plant_id": null,
+   "label": "TOMATO NEED MORE WATER",
+   "conf": 0.656,
+   "hits": 1,
+   "x": 5.868,
+   "y": 2.277,
+   "t": 54.72
+  },
+  {
+   "plant_id": null,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.594,
+   "hits": 1,
+   "x": 5.868,
+   "y": 2.042,
+   "t": 54.72
+  },
+  {
+   "plant_id": 161,
+   "label": "TOMATO NEED LESS WATER",
+   "conf": 0.539,
+   "hits": 1,
+   "x": 5.125,
+   "y": 3.528,
+   "t": 54.72
+  },
+  {
+   "plant_id": 160,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.961,
+   "hits": 3,
+   "x": 4.488,
+   "y": 3.46,
+   "t": 55.336
+  },
+  {
+   "plant_id": 159,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.559,
+   "hits": 1,
+   "x": 3.92,
+   "y": 3.529,
+   "t": 56.28
+  },
+  {
+   "plant_id": 158,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.844,
+   "hits": 1,
+   "x": 3.292,
+   "y": 3.532,
+   "t": 56.28
+  },
+  {
+   "plant_id": 121,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.832,
+   "hits": 1,
+   "x": 2.701,
+   "y": 1.491,
+   "t": 56.6
+  },
+  {
+   "plant_id": 138,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.832,
+   "hits": 1,
+   "x": 2.07,
+   "y": 2.462,
+   "t": 56.928
+  },
+  {
+   "plant_id": null,
+   "label": "MAIZE NEED LESS WATER",
+   "conf": 0.586,
+   "hits": 1,
+   "x": -5.877,
+   "y": 2.93,
+   "t": 67.72
+  },
+  {
+   "plant_id": 167,
+   "label": "COTTON BOLLWORM PEST",
+   "conf": 0.902,
+   "hits": 2,
+   "x": -2.147,
+   "y": 4.492,
+   "t": 72.016
+  },
+  {
+   "plant_id": 168,
+   "label": "COTTON BOLLWORM PEST",
+   "conf": 0.965,
+   "hits": 1,
+   "x": -1.547,
+   "y": 4.511,
+   "t": 72.656
+  },
+  {
+   "plant_id": 151,
+   "label": "COTTON BOLLWORM PEST",
+   "conf": 0.879,
+   "hits": 1,
+   "x": -0.924,
+   "y": 3.48,
+   "t": 72.976
+  },
+  {
+   "plant_id": 154,
+   "label": "COTTON BOLLWORM PEST",
+   "conf": 0.801,
+   "hits": 1,
+   "x": 0.877,
+   "y": 3.486,
+   "t": 73.984
+  },
+  {
+   "plant_id": 155,
+   "label": "COTTON BOLLWORM PEST",
+   "conf": 0.914,
+   "hits": 1,
+   "x": 1.464,
+   "y": 3.479,
+   "t": 74.6
+  },
+  {
+   "plant_id": 156,
+   "label": "COTTON BOLLWORM PEST",
+   "conf": 0.758,
+   "hits": 1,
+   "x": 2.121,
+   "y": 3.465,
+   "t": 74.896
+  },
+  {
+   "plant_id": 157,
+   "label": "COTTON BOLLWORM PEST",
+   "conf": 0.965,
+   "hits": 1,
+   "x": 2.704,
+   "y": 3.493,
+   "t": 75.208
+  },
+  {
+   "plant_id": 158,
+   "label": "COTTON BOLLWORM PEST",
+   "conf": 0.969,
+   "hits": 2,
+   "x": 3.292,
+   "y": 3.532,
+   "t": 75.528
+  },
+  {
+   "plant_id": 159,
+   "label": "COTTON BOLLWORM PEST",
+   "conf": 0.914,
+   "hits": 1,
+   "x": 3.92,
+   "y": 3.529,
+   "t": 76.16
+  },
+  {
+   "plant_id": 160,
+   "label": "COTTON BOLLWORM PEST",
+   "conf": 0.977,
+   "hits": 1,
+   "x": 4.488,
+   "y": 3.46,
+   "t": 76.472
+  },
+  {
+   "plant_id": 161,
+   "label": "COTTON BOLLWORM PEST",
+   "conf": 0.922,
+   "hits": 1,
+   "x": 5.125,
+   "y": 3.528,
+   "t": 76.8
+  }
+ ]
+}

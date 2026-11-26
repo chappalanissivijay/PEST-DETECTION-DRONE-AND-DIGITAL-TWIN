@@ -1,0 +1,266 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/dji/mavic/protos/Mavic2Pro.proto"
+EXTERNPROTO "../protos/CottonPlant.proto"
+EXTERNPROTO "../protos/PestBug.proto"
+
+WorldInfo {
+  info [ "Cotton field digital twin - drone pest survey with ESP32-S3 Edge Impulse model in the loop" ]
+  title "Cotton Field Pest Twin"
+  basicTimeStep 8
+}
+Viewpoint { orientation -0.3065 0.3065 0.9012 1.6747 position -1.5 -14.00 9.5 }
+TexturedBackground { texture "noon_cloudy_countryside" }
+TexturedBackgroundLight { texture "noon_cloudy_countryside" }
+Floor {
+  size 80 80
+  appearance PBRAppearance { baseColor 0.36 0.42 0.2 roughness 1 metalness 0 }
+}
+Pose {
+  translation 0 0 0.005
+  children [
+    Shape {
+      appearance DEF SOIL PBRAppearance { baseColor 0.42 0.3 0.2 roughness 1 metalness 0 }
+      geometry Box { size 13.20 11.50 0.01 }
+    }
+  ]
+}
+Pose { translation 0 -4.500 0.04 children [ Shape { appearance DEF RIDGE PBRAppearance { baseColor 0.36 0.25 0.16 roughness 1 metalness 0 } geometry Box { size 11.40 0.4 0.07 } } ] }
+Pose { translation 0 -3.500 0.04 children [ Shape { appearance USE RIDGE geometry Box { size 11.40 0.4 0.07 } } ] }
+Pose { translation 0 -2.500 0.04 children [ Shape { appearance USE RIDGE geometry Box { size 11.40 0.4 0.07 } } ] }
+Pose { translation 0 -1.500 0.04 children [ Shape { appearance USE RIDGE geometry Box { size 11.40 0.4 0.07 } } ] }
+Pose { translation 0 -0.500 0.04 children [ Shape { appearance USE RIDGE geometry Box { size 11.40 0.4 0.07 } } ] }
+Pose { translation 0 0.500 0.04 children [ Shape { appearance USE RIDGE geometry Box { size 11.40 0.4 0.07 } } ] }
+Pose { translation 0 1.500 0.04 children [ Shape { appearance USE RIDGE geometry Box { size 11.40 0.4 0.07 } } ] }
+Pose { translation 0 2.500 0.04 children [ Shape { appearance USE RIDGE geometry Box { size 11.40 0.4 0.07 } } ] }
+Pose { translation 0 3.500 0.04 children [ Shape { appearance USE RIDGE geometry Box { size 11.40 0.4 0.07 } } ] }
+Pose { translation 0 4.500 0.04 children [ Shape { appearance USE RIDGE geometry Box { size 11.40 0.4 0.07 } } ] }
+Pose { translation -7.6 -4.5 0.012 children [ Shape { appearance PBRAppearance { baseColor 0.15 0.15 0.15 roughness 0.8 metalness 0 } geometry Cylinder { height 0.02 radius 0.6 } } ] }
+Pose { translation -7.6 -4.5 0.024 children [ Shape { appearance PBRAppearance { baseColor 0.85 0.85 0.85 roughness 0.8 metalness 0 } geometry Cylinder { height 0.005 radius 0.45 } } ] }
+DEF FIELD Group {
+  children [
+    CottonPlant { translation -5.086 -4.538 0.07 rotation 0 0 1 6.119 name "plant 0" height 0.933 seed 72530 bolls 4 }
+    CottonPlant { translation -4.528 -4.481 0.07 rotation 0 0 1 4.380 name "plant 1" height 1.053 seed 16552 bolls 5 }
+    CottonPlant { translation -3.861 -4.533 0.07 rotation 0 0 1 0.644 name "plant 2" height 0.977 seed 1608 bolls 6 }
+    CottonPlant { translation -3.347 -4.523 0.07 rotation 0 0 1 1.786 name "plant 3" height 1.002 seed 62747 bolls 5 }
+    CottonPlant { translation -2.747 -4.524 0.07 rotation 0 0 1 2.140 name "plant 4" height 1.045 seed 6735 bolls 4 }
+    CottonPlant { translation -2.096 -4.522 0.07 rotation 0 0 1 5.910 name "plant 5" height 1.027 seed 62617 bolls 2 }
+    CottonPlant { translation -1.469 -4.539 0.07 rotation 0 0 1 5.163 name "plant 6" height 1.092 seed 52522 bolls 5 }
+    CottonPlant { translation -0.88 -4.513 0.07 rotation 0 0 1 0.465 name "plant 7" height 0.897 seed 82503 bolls 2 }
+    CottonPlant { translation -0.254 -4.513 0.07 rotation 0 0 1 0.953 name "plant 8" height 0.878 seed 73773 bolls 4 }
+    CottonPlant { translation 0.26 -4.472 0.07 rotation 0 0 1 0.535 name "plant 9" height 1.031 seed 32531 bolls 2 }
+    CottonPlant { translation 0.931 -4.482 0.07 rotation 0 0 1 3.505 name "plant 10" height 1.011 seed 54549 bolls 6 }
+    CottonPlant { translation 1.547 -4.51 0.07 rotation 0 0 1 3.744 name "plant 11" height 1.016 seed 81058 bolls 3 }
+    CottonPlant { translation 2.133 -4.491 0.07 rotation 0 0 1 4.871 name "plant 12" height 1.109 seed 49857 bolls 5 }
+    CottonPlant { translation 2.708 -4.484 0.07 rotation 0 0 1 5.705 name "plant 13" height 0.864 seed 38975 bolls 6 }
+    CottonPlant { translation 3.273 -4.517 0.07 rotation 0 0 1 6.217 name "plant 14" height 0.874 seed 40027 bolls 6 }
+    CottonPlant { translation 3.873 -4.532 0.07 rotation 0 0 1 3.900 name "plant 15" height 0.933 seed 79906 bolls 2 }
+    CottonPlant { translation 4.514 -4.511 0.07 rotation 0 0 1 5.951 name "plant 16" height 0.961 seed 27236 bolls 3 }
+    CottonPlant { translation 5.071 -4.519 0.07 rotation 0 0 1 1.662 name "plant 17" height 1.131 seed 10642 bolls 3 }
+    CottonPlant { translation -5.085 -3.491 0.07 rotation 0 0 1 1.506 name "plant 18" height 0.901 seed 72351 bolls 2 }
+    CottonPlant { translation -4.477 -3.527 0.07 rotation 0 0 1 0.983 name "plant 19" height 0.964 seed 53546 bolls 5 }
+    CottonPlant { translation -3.851 -3.489 0.07 rotation 0 0 1 4.329 name "plant 20" height 1.017 seed 61593 bolls 4 }
+    CottonPlant { translation -3.282 -3.473 0.07 rotation 0 0 1 0.205 name "plant 21" height 1.083 seed 37763 bolls 4 }
+    CottonPlant { translation -2.727 -3.537 0.07 rotation 0 0 1 4.415 name "plant 22" height 0.945 seed 59511 bolls 2 }
+    CottonPlant { translation -2.123 -3.523 0.07 rotation 0 0 1 4.317 name "plant 23" height 1.133 seed 34676 bolls 6 }
+    CottonPlant { translation -1.462 -3.515 0.07 rotation 0 0 1 4.152 name "plant 24" height 1.047 seed 25929 bolls 5 }
+    CottonPlant { translation -0.91 -3.467 0.07 rotation 0 0 1 0.721 name "plant 25" height 0.988 seed 29467 bolls 3 }
+    CottonPlant { translation -0.324 -3.52 0.07 rotation 0 0 1 5.705 name "plant 26" height 1.018 seed 18644 bolls 2 }
+    CottonPlant { translation 0.276 -3.493 0.07 rotation 0 0 1 0.375 name "plant 27" height 1.119 seed 40320 bolls 6 }
+    CottonPlant { translation 0.89 -3.522 0.07 rotation 0 0 1 4.703 name "plant 28" height 1.149 seed 74608 bolls 4 }
+    CottonPlant { translation 1.501 -3.533 0.07 rotation 0 0 1 2.758 name "plant 29" height 0.864 seed 61434 bolls 4 }
+    CottonPlant { translation 2.061 -3.49 0.07 rotation 0 0 1 4.394 name "plant 30" height 1.088 seed 35684 bolls 6 }
+    CottonPlant { translation 2.692 -3.535 0.07 rotation 0 0 1 3.391 name "plant 31" height 0.964 seed 57378 bolls 2 }
+    CottonPlant { translation 3.35 -3.498 0.07 rotation 0 0 1 3.756 name "plant 32" height 1.141 seed 56627 bolls 4 }
+    CottonPlant { translation 3.936 -3.539 0.07 rotation 0 0 1 3.791 name "plant 33" height 1.066 seed 3391 bolls 2 }
+    CottonPlant { translation 4.518 -3.497 0.07 rotation 0 0 1 1.438 name "plant 34" height 0.93 seed 88382 bolls 6 }
+    CottonPlant { translation 5.114 -3.531 0.07 rotation 0 0 1 3.687 name "plant 35" height 0.98 seed 2720 bolls 4 }
+    CottonPlant { translation -5.105 -2.464 0.07 rotation 0 0 1 3.619 name "plant 36" height 1.113 seed 99126 bolls 3 }
+    CottonPlant { translation -4.524 -2.5 0.07 rotation 0 0 1 2.955 name "plant 37" height 0.904 seed 85395 bolls 5 }
+    CottonPlant { translation -3.859 -2.47 0.07 rotation 0 0 1 5.753 name "plant 38" height 0.94 seed 23789 bolls 6 }
+    CottonPlant { translation -3.286 -2.491 0.07 rotation 0 0 1 2.737 name "plant 39" height 0.896 seed 64452 bolls 2 }
+    CottonPlant { translation -2.674 -2.497 0.07 rotation 0 0 1 2.952 name "plant 40" height 1.084 seed 53524 bolls 4 }
+    CottonPlant { translation -2.097 -2.54 0.07 rotation 0 0 1 2.016 name "plant 41" height 0.947 seed 13711 bolls 3 }
+    CottonPlant { translation -1.548 -2.466 0.07 rotation 0 0 1 2.071 name "plant 42" height 1.114 seed 90922 bolls 5 }
+    CottonPlant { translation -0.867 -2.515 0.07 rotation 0 0 1 1.810 name "plant 43" height 0.867 seed 52489 bolls 6 }
+    CottonPlant { translation -0.262 -2.464 0.07 rotation 0 0 1 0.230 name "plant 44" height 0.876 seed 11543 bolls 4 }
+    CottonPlant { translation 0.299 -2.534 0.07 rotation 0 0 1 1.585 name "plant 45" height 1.078 seed 15195 bolls 5 }
+    CottonPlant { translation 0.927 -2.53 0.07 rotation 0 0 1 5.432 name "plant 46" height 0.993 seed 151 bolls 6 }
+    CottonPlant { translation 1.505 -2.519 0.07 rotation 0 0 1 2.901 name "plant 47" height 1.112 seed 7105 bolls 3 }
+    CottonPlant { translation 2.092 -2.523 0.07 rotation 0 0 1 3.256 name "plant 48" height 1.012 seed 81610 bolls 5 }
+    CottonPlant { translation 2.723 -2.524 0.07 rotation 0 0 1 3.928 name "plant 49" height 0.944 seed 99614 bolls 2 }
+    CottonPlant { translation 3.35 -2.488 0.07 rotation 0 0 1 1.278 name "plant 50" height 0.981 seed 71988 bolls 3 }
+    CottonPlant { translation 3.902 -2.53 0.07 rotation 0 0 1 5.826 name "plant 51" height 0.917 seed 57425 bolls 5 }
+    CottonPlant { translation 4.484 -2.493 0.07 rotation 0 0 1 0.763 name "plant 52" height 0.919 seed 82579 bolls 6 }
+    CottonPlant { translation 5.072 -2.534 0.07 rotation 0 0 1 5.020 name "plant 53" height 1.039 seed 93033 bolls 3 }
+    CottonPlant { translation -5.127 -1.468 0.07 rotation 0 0 1 1.952 name "plant 54" height 1.108 seed 1793 bolls 6 }
+    CottonPlant { translation -4.543 -1.521 0.07 rotation 0 0 1 2.562 name "plant 55" height 1.051 seed 29452 bolls 2 }
+    CottonPlant { translation -3.929 -1.529 0.07 rotation 0 0 1 2.898 name "plant 56" height 1.131 seed 15397 bolls 3 }
+    CottonPlant { translation -3.293 -1.502 0.07 rotation 0 0 1 3.130 name "plant 57" height 1.085 seed 93927 bolls 4 }
+    CottonPlant { translation -2.669 -1.525 0.07 rotation 0 0 1 3.196 name "plant 58" height 0.879 seed 35839 bolls 5 }
+    CottonPlant { translation -2.107 -1.506 0.07 rotation 0 0 1 5.242 name "plant 59" height 0.99 seed 61895 bolls 3 }
+    CottonPlant { translation -1.477 -1.486 0.07 rotation 0 0 1 2.869 name "plant 60" height 1.145 seed 18959 bolls 5 }
+    CottonPlant { translation -0.94 -1.508 0.07 rotation 0 0 1 1.197 name "plant 61" height 0.952 seed 78562 bolls 6 }
+    CottonPlant { translation -0.264 -1.52 0.07 rotation 0 0 1 4.687 name "plant 62" height 0.907 seed 17893 bolls 2 }
+    CottonPlant { translation 0.295 -1.506 0.07 rotation 0 0 1 1.735 name "plant 63" height 0.934 seed 54388 bolls 4 }
+    CottonPlant { translation 0.875 -1.466 0.07 rotation 0 0 1 5.867 name "plant 64" height 0.983 seed 66551 bolls 4 }
+    CottonPlant { translation 1.536 -1.496 0.07 rotation 0 0 1 5.153 name "plant 65" height 0.865 seed 37073 bolls 4 }
+    CottonPlant { translation 2.15 -1.473 0.07 rotation 0 0 1 5.259 name "plant 66" height 1.141 seed 76012 bolls 5 }
+    CottonPlant { translation 2.743 -1.472 0.07 rotation 0 0 1 5.434 name "plant 67" height 0.9 seed 58530 bolls 6 }
+    CottonPlant { translation 3.299 -1.523 0.07 rotation 0 0 1 3.042 name "plant 68" height 0.97 seed 43574 bolls 6 }
+    CottonPlant { translation 3.856 -1.51 0.07 rotation 0 0 1 4.791 name "plant 69" height 1.146 seed 49442 bolls 5 }
+    CottonPlant { translation 4.477 -1.477 0.07 rotation 0 0 1 5.858 name "plant 70" height 0.987 seed 24728 bolls 3 }
+    CottonPlant { translation 5.092 -1.463 0.07 rotation 0 0 1 3.591 name "plant 71" height 1.149 seed 30614 bolls 5 }
+    CottonPlant { translation -5.094 -0.483 0.07 rotation 0 0 1 0.274 name "plant 72" height 0.896 seed 97610 bolls 5 }
+    CottonPlant { translation -4.52 -0.463 0.07 rotation 0 0 1 4.429 name "plant 73" height 1.024 seed 49969 bolls 5 }
+    CottonPlant { translation -3.896 -0.48 0.07 rotation 0 0 1 6.207 name "plant 74" height 0.867 seed 85462 bolls 3 }
+    CottonPlant { translation -3.292 -0.5 0.07 rotation 0 0 1 3.111 name "plant 75" height 1.106 seed 4853 bolls 3 }
+    CottonPlant { translation -2.734 -0.463 0.07 rotation 0 0 1 3.154 name "plant 76" height 0.874 seed 77357 bolls 4 }
+    CottonPlant { translation -2.131 -0.492 0.07 rotation 0 0 1 5.462 name "plant 77" height 1.053 seed 57712 bolls 2 }
+    CottonPlant { translation -1.526 -0.53 0.07 rotation 0 0 1 3.303 name "plant 78" height 1.117 seed 59891 bolls 2 }
+    CottonPlant { translation -0.925 -0.492 0.07 rotation 0 0 1 4.537 name "plant 79" height 1.036 seed 53737 bolls 3 }
+    CottonPlant { translation -0.308 -0.493 0.07 rotation 0 0 1 0.470 name "plant 80" height 1.007 seed 34738 bolls 4 }
+    CottonPlant { translation 0.343 -0.524 0.07 rotation 0 0 1 3.914 name "plant 81" height 1.065 seed 52099 bolls 2 }
+    CottonPlant { translation 0.874 -0.508 0.07 rotation 0 0 1 5.349 name "plant 82" height 1.052 seed 88390 bolls 6 }
+    CottonPlant { translation 1.48 -0.515 0.07 rotation 0 0 1 2.386 name "plant 83" height 1.076 seed 41506 bolls 5 }
+    CottonPlant { translation 2.057 -0.503 0.07 rotation 0 0 1 5.479 name "plant 84" height 1.15 seed 4706 bolls 6 }
+    CottonPlant { translation 2.75 -0.534 0.07 rotation 0 0 1 0.430 name "plant 85" height 0.914 seed 82728 bolls 4 }
+    CottonPlant { translation 3.277 -0.465 0.07 rotation 0 0 1 6.264 name "plant 86" height 1.114 seed 97881 bolls 2 }
+    CottonPlant { translation 3.938 -0.51 0.07 rotation 0 0 1 2.725 name "plant 87" height 0.897 seed 12904 bolls 2 }
+    CottonPlant { translation 4.533 -0.484 0.07 rotation 0 0 1 2.786 name "plant 88" height 1.034 seed 90965 bolls 4 }
+    CottonPlant { translation 5.149 -0.488 0.07 rotation 0 0 1 5.674 name "plant 89" height 0.852 seed 6029 bolls 4 }
+    CottonPlant { translation -5.068 0.484 0.07 rotation 0 0 1 5.000 name "plant 90" height 1.049 seed 38453 bolls 4 }
+    CottonPlant { translation -4.456 0.471 0.07 rotation 0 0 1 2.354 name "plant 91" height 0.885 seed 19081 bolls 3 }
+    CottonPlant { translation -3.939 0.504 0.07 rotation 0 0 1 3.336 name "plant 92" height 0.932 seed 74178 bolls 3 }
+    CottonPlant { translation -3.29 0.517 0.07 rotation 0 0 1 1.067 name "plant 93" height 0.911 seed 10351 bolls 6 }
+    CottonPlant { translation -2.687 0.481 0.07 rotation 0 0 1 5.469 name "plant 94" height 0.997 seed 81227 bolls 3 }
+    CottonPlant { translation -2.059 0.528 0.07 rotation 0 0 1 3.125 name "plant 95" height 0.878 seed 76436 bolls 3 }
+    CottonPlant { translation -1.508 0.482 0.07 rotation 0 0 1 1.458 name "plant 96" height 0.851 seed 83612 bolls 4 }
+    CottonPlant { translation -0.873 0.511 0.07 rotation 0 0 1 2.886 name "plant 97" height 0.929 seed 87405 bolls 2 }
+    CottonPlant { translation -0.276 0.504 0.07 rotation 0 0 1 5.645 name "plant 98" height 0.978 seed 60982 bolls 4 }
+    CottonPlant { translation 0.251 0.466 0.07 rotation 0 0 1 4.255 name "plant 99" height 1.115 seed 20707 bolls 2 }
+    CottonPlant { translation 0.94 0.504 0.07 rotation 0 0 1 2.774 name "plant 100" height 1.1 seed 45294 bolls 6 }
+    CottonPlant { translation 1.508 0.472 0.07 rotation 0 0 1 1.879 name "plant 101" height 0.888 seed 55616 bolls 4 }
+    CottonPlant { translation 2.081 0.532 0.07 rotation 0 0 1 2.869 name "plant 102" height 1.089 seed 39600 bolls 3 }
+    CottonPlant { translation 2.736 0.532 0.07 rotation 0 0 1 6.276 name "plant 103" height 0.913 seed 63336 bolls 2 }
+    CottonPlant { translation 3.275 0.468 0.07 rotation 0 0 1 1.490 name "plant 104" height 1.084 seed 74964 bolls 4 }
+    CottonPlant { translation 3.938 0.493 0.07 rotation 0 0 1 3.610 name "plant 105" height 1.036 seed 91656 bolls 4 }
+    CottonPlant { translation 4.465 0.534 0.07 rotation 0 0 1 0.138 name "plant 106" height 1.109 seed 86276 bolls 5 }
+    CottonPlant { translation 5.148 0.525 0.07 rotation 0 0 1 1.724 name "plant 107" height 1.114 seed 74178 bolls 2 }
+    CottonPlant { translation -5.148 1.519 0.07 rotation 0 0 1 5.719 name "plant 108" height 0.95 seed 97672 bolls 5 }
+    CottonPlant { translation -4.457 1.524 0.07 rotation 0 0 1 5.230 name "plant 109" height 1.109 seed 37513 bolls 3 }
+    CottonPlant { translation -3.869 1.481 0.07 rotation 0 0 1 3.812 name "plant 110" height 1.086 seed 46180 bolls 3 }
+    CottonPlant { translation -3.339 1.53 0.07 rotation 0 0 1 3.998 name "plant 111" height 1.108 seed 81382 bolls 4 }
+    CottonPlant { translation -2.728 1.525 0.07 rotation 0 0 1 4.256 name "plant 112" height 0.988 seed 94494 bolls 3 }
+    CottonPlant { translation -2.119 1.524 0.07 rotation 0 0 1 3.945 name "plant 113" height 0.918 seed 82243 bolls 2 }
+    CottonPlant { translation -1.548 1.475 0.07 rotation 0 0 1 1.940 name "plant 114" height 0.948 seed 57780 bolls 2 }
+    CottonPlant { translation -0.864 1.537 0.07 rotation 0 0 1 3.640 name "plant 115" height 0.934 seed 95992 bolls 3 }
+    CottonPlant { translation -0.286 1.492 0.07 rotation 0 0 1 0.566 name "plant 116" height 1.144 seed 38681 bolls 4 }
+    CottonPlant { translation 0.304 1.535 0.07 rotation 0 0 1 4.694 name "plant 117" height 0.885 seed 23022 bolls 3 }
+    CottonPlant { translation 0.947 1.474 0.07 rotation 0 0 1 0.830 name "plant 118" height 1.139 seed 70702 bolls 4 }
+    CottonPlant { translation 1.477 1.469 0.07 rotation 0 0 1 3.334 name "plant 119" height 0.98 seed 35721 bolls 3 }
+    CottonPlant { translation 2.123 1.485 0.07 rotation 0 0 1 1.614 name "plant 120" height 1.032 seed 63157 bolls 4 }
+    CottonPlant { translation 2.701 1.491 0.07 rotation 0 0 1 4.688 name "plant 121" height 1.023 seed 44397 bolls 2 }
+    CottonPlant { translation 3.275 1.517 0.07 rotation 0 0 1 2.941 name "plant 122" height 0.851 seed 9870 bolls 3 }
+    CottonPlant { translation 3.943 1.503 0.07 rotation 0 0 1 4.736 name "plant 123" height 1.066 seed 29572 bolls 5 }
+    CottonPlant { translation 4.524 1.514 0.07 rotation 0 0 1 6.074 name "plant 124" height 0.959 seed 73049 bolls 4 }
+    CottonPlant { translation 5.057 1.513 0.07 rotation 0 0 1 0.567 name "plant 125" height 0.949 seed 51718 bolls 2 }
+    CottonPlant { translation -5.119 2.528 0.07 rotation 0 0 1 1.661 name "plant 126" height 1.066 seed 16200 bolls 5 }
+    CottonPlant { translation -4.52 2.485 0.07 rotation 0 0 1 2.315 name "plant 127" height 0.973 seed 98175 bolls 4 }
+    CottonPlant { translation -3.91 2.484 0.07 rotation 0 0 1 3.671 name "plant 128" height 0.888 seed 83696 bolls 4 }
+    CottonPlant { translation -3.308 2.535 0.07 rotation 0 0 1 0.680 name "plant 129" height 1.053 seed 30648 bolls 5 }
+    CottonPlant { translation -2.66 2.509 0.07 rotation 0 0 1 0.157 name "plant 130" height 0.94 seed 73585 bolls 4 }
+    CottonPlant { translation -2.095 2.46 0.07 rotation 0 0 1 5.748 name "plant 131" height 0.936 seed 29016 bolls 2 }
+    CottonPlant { translation -1.507 2.506 0.07 rotation 0 0 1 3.990 name "plant 132" height 1.046 seed 60853 bolls 4 }
+    CottonPlant { translation -0.904 2.495 0.07 rotation 0 0 1 4.077 name "plant 133" height 0.914 seed 15293 bolls 3 }
+    CottonPlant { translation -0.303 2.532 0.07 rotation 0 0 1 0.285 name "plant 134" height 1.089 seed 4878 bolls 4 }
+    CottonPlant { translation 0.267 2.467 0.07 rotation 0 0 1 6.254 name "plant 135" height 1.005 seed 15221 bolls 2 }
+    CottonPlant { translation 0.913 2.487 0.07 rotation 0 0 1 1.475 name "plant 136" height 1.096 seed 70458 bolls 3 }
+    CottonPlant { translation 1.525 2.514 0.07 rotation 0 0 1 2.441 name "plant 137" height 0.917 seed 48630 bolls 6 }
+    CottonPlant { translation 2.07 2.462 0.07 rotation 0 0 1 2.632 name "plant 138" height 0.923 seed 97291 bolls 3 }
+    CottonPlant { translation 2.698 2.528 0.07 rotation 0 0 1 5.560 name "plant 139" height 0.872 seed 85842 bolls 2 }
+    CottonPlant { translation 3.291 2.51 0.07 rotation 0 0 1 5.236 name "plant 140" height 0.908 seed 80695 bolls 5 }
+    CottonPlant { translation 3.92 2.5 0.07 rotation 0 0 1 5.897 name "plant 141" height 0.923 seed 36667 bolls 2 }
+    CottonPlant { translation 4.516 2.46 0.07 rotation 0 0 1 4.335 name "plant 142" height 1.075 seed 28478 bolls 5 }
+    CottonPlant { translation 5.127 2.469 0.07 rotation 0 0 1 2.793 name "plant 143" height 0.978 seed 30948 bolls 4 }
+    CottonPlant { translation -5.132 3.537 0.07 rotation 0 0 1 0.624 name "plant 144" height 1.005 seed 89874 bolls 4 }
+    CottonPlant { translation -4.545 3.48 0.07 rotation 0 0 1 3.419 name "plant 145" height 1.105 seed 84519 bolls 4 }
+    CottonPlant { translation -3.904 3.524 0.07 rotation 0 0 1 0.380 name "plant 146" height 1.05 seed 36161 bolls 3 }
+    CottonPlant { translation -3.251 3.508 0.07 rotation 0 0 1 6.080 name "plant 147" height 1.135 seed 59601 bolls 2 }
+    CottonPlant { translation -2.661 3.509 0.07 rotation 0 0 1 4.162 name "plant 148" height 1.066 seed 84110 bolls 6 }
+    CottonPlant { translation -2.1 3.526 0.07 rotation 0 0 1 6.098 name "plant 149" height 1.014 seed 6630 bolls 4 }
+    CottonPlant { translation -1.46 3.519 0.07 rotation 0 0 1 1.530 name "plant 150" height 0.992 seed 16506 bolls 6 }
+    CottonPlant { translation -0.924 3.48 0.07 rotation 0 0 1 1.289 name "plant 151" height 1.041 seed 72642 bolls 3 }
+    CottonPlant { translation -0.273 3.502 0.07 rotation 0 0 1 3.682 name "plant 152" height 1.038 seed 30540 bolls 4 }
+    CottonPlant { translation 0.277 3.466 0.07 rotation 0 0 1 4.863 name "plant 153" height 0.936 seed 78117 bolls 2 }
+    CottonPlant { translation 0.877 3.486 0.07 rotation 0 0 1 1.741 name "plant 154" height 1.012 seed 18965 bolls 3 }
+    CottonPlant { translation 1.464 3.479 0.07 rotation 0 0 1 3.393 name "plant 155" height 1.058 seed 22872 bolls 2 }
+    CottonPlant { translation 2.121 3.465 0.07 rotation 0 0 1 4.151 name "plant 156" height 0.972 seed 3380 bolls 3 }
+    CottonPlant { translation 2.704 3.493 0.07 rotation 0 0 1 0.093 name "plant 157" height 0.912 seed 31187 bolls 6 }
+    CottonPlant { translation 3.292 3.532 0.07 rotation 0 0 1 2.033 name "plant 158" height 1.025 seed 22839 bolls 4 }
+    CottonPlant { translation 3.92 3.529 0.07 rotation 0 0 1 0.329 name "plant 159" height 1.08 seed 97219 bolls 5 }
+    CottonPlant { translation 4.488 3.46 0.07 rotation 0 0 1 3.304 name "plant 160" height 0.956 seed 97736 bolls 2 }
+    CottonPlant { translation 5.125 3.528 0.07 rotation 0 0 1 2.991 name "plant 161" height 1.136 seed 47454 bolls 6 }
+    CottonPlant { translation -5.108 4.52 0.07 rotation 0 0 1 3.728 name "plant 162" height 1.014 seed 59246 bolls 6 }
+    CottonPlant { translation -4.49 4.478 0.07 rotation 0 0 1 1.391 name "plant 163" height 0.916 seed 80624 bolls 2 }
+    CottonPlant { translation -3.906 4.462 0.07 rotation 0 0 1 4.567 name "plant 164" height 0.951 seed 86364 bolls 6 }
+    CottonPlant { translation -3.282 4.492 0.07 rotation 0 0 1 1.894 name "plant 165" height 0.9 seed 84324 bolls 2 }
+    CottonPlant { translation -2.703 4.47 0.07 rotation 0 0 1 0.382 name "plant 166" height 1.037 seed 62782 bolls 5 }
+    CottonPlant { translation -2.147 4.492 0.07 rotation 0 0 1 2.677 name "plant 167" height 1.019 seed 14151 bolls 5 }
+    CottonPlant { translation -1.547 4.511 0.07 rotation 0 0 1 4.474 name "plant 168" height 0.891 seed 58139 bolls 2 }
+    CottonPlant { translation -0.904 4.464 0.07 rotation 0 0 1 5.647 name "plant 169" height 0.964 seed 42220 bolls 6 }
+    CottonPlant { translation -0.329 4.486 0.07 rotation 0 0 1 0.932 name "plant 170" height 1.078 seed 16541 bolls 4 }
+    CottonPlant { translation 0.288 4.52 0.07 rotation 0 0 1 3.921 name "plant 171" height 1.1 seed 76725 bolls 6 }
+    CottonPlant { translation 0.875 4.467 0.07 rotation 0 0 1 4.472 name "plant 172" height 0.856 seed 49926 bolls 6 }
+    CottonPlant { translation 1.504 4.54 0.07 rotation 0 0 1 3.332 name "plant 173" height 0.955 seed 59470 bolls 6 }
+    CottonPlant { translation 2.115 4.522 0.07 rotation 0 0 1 3.802 name "plant 174" height 1.046 seed 13000 bolls 2 }
+    CottonPlant { translation 2.725 4.536 0.07 rotation 0 0 1 5.356 name "plant 175" height 0.91 seed 85317 bolls 6 }
+    CottonPlant { translation 3.252 4.472 0.07 rotation 0 0 1 4.527 name "plant 176" height 0.888 seed 28184 bolls 5 }
+    CottonPlant { translation 3.917 4.505 0.07 rotation 0 0 1 2.836 name "plant 177" height 0.915 seed 29950 bolls 5 }
+    CottonPlant { translation 4.52 4.521 0.07 rotation 0 0 1 2.128 name "plant 178" height 0.9 seed 59442 bolls 5 }
+    CottonPlant { translation 5.111 4.52 0.07 rotation 0 0 1 2.612 name "plant 179" height 0.884 seed 12464 bolls 4 }
+  ]
+}
+DEF PESTS Group {
+  children [
+    PestBug { translation -2.101 -2.547 1.077 rotation 0 0 1 4.069 name "pest 0" type "pink_bollworm" seed 1 }
+    PestBug { translation -0.867 -0.572 1.166 rotation 0 0 1 0.663 name "pest 1" type "bollworm" seed 2 }
+    PestBug { translation 0.211 -3.568 1.249 rotation 0 0 1 4.444 name "pest 2" type "pink_bollworm" seed 3 }
+    PestBug { translation -2.633 3.565 1.196 rotation 0 0 1 4.087 name "pest 3" type "pink_bollworm" seed 4 }
+    PestBug { translation -1.446 -4.599 1.222 rotation 0 0 1 3.038 name "pest 4" type "aphid" seed 5 }
+    PestBug { translation 4.553 4.458 1.030 rotation 0 0 1 2.025 name "pest 5" type "pink_bollworm" seed 6 }
+    PestBug { translation -3.246 3.499 1.265 rotation 0 0 1 5.539 name "pest 6" type "bollworm" seed 7 }
+    PestBug { translation -1.508 0.414 0.981 rotation 0 0 1 4.198 name "pest 7" type "bollworm" seed 8 }
+    PestBug { translation 1.608 0.49 1.018 rotation 0 0 1 1.143 name "pest 8" type "pink_bollworm" seed 9 }
+    PestBug { translation 3.331 -2.463 1.111 rotation 0 0 1 1.757 name "pest 9" type "bollworm" seed 10 }
+    PestBug { translation -4.487 -3.559 1.094 rotation 0 0 1 0.064 name "pest 10" type "aphid" seed 11 }
+    PestBug { translation -0.85 3.524 1.171 rotation 0 0 1 3.07 name "pest 11" type "bollworm" seed 12 }
+    PestBug { translation 4.46 3.388 1.086 rotation 0 0 1 3.084 name "pest 12" type "bollworm" seed 13 }
+    PestBug { translation -0.242 -1.505 1.037 rotation 0 0 1 4.347 name "pest 13" type "bollworm" seed 14 }
+    PestBug { translation -0.347 -3.558 1.148 rotation 0 0 1 3.478 name "pest 14" type "pink_bollworm" seed 15 }
+    PestBug { translation -2.211 -0.452 1.183 rotation 0 0 1 2.078 name "pest 15" type "pink_bollworm" seed 16 }
+    PestBug { translation 0.242 3.477 1.066 rotation 0 0 1 1.449 name "pest 16" type "aphid" seed 17 }
+    PestBug { translation 2.066 -3.477 1.218 rotation 0 0 1 3.367 name "pest 17" type "aphid" seed 18 }
+    PestBug { translation -5.122 3.561 1.135 rotation 0 0 1 3.042 name "pest 18" type "aphid" seed 19 }
+    PestBug { translation 0.854 -4.531 1.141 rotation 0 0 1 3.75 name "pest 19" type "aphid" seed 20 }
+    PestBug { translation 4.551 -0.515 1.164 rotation 0 0 1 2.267 name "pest 20" type "bollworm" seed 21 }
+    PestBug { translation 0.977 2.493 1.226 rotation 0 0 1 1.724 name "pest 21" type "pink_bollworm" seed 22 }
+  ]
+}
+DEF DETECTIONS Group {
+}
+DEF DRONE Mavic2Pro {
+  translation -7.6 -4.5 0.1
+  controller "drone_scout"
+  controllerArgs [ "--mode=auto" "--altitude=4.0" ]
+  supervisor TRUE
+  bodySlot [
+    Display { name "twin display" width 240 height 320 }
+  ]
+  cameraSlot [
+    Camera { width 240 height 240 fieldOfView 0.9 near 0.05 }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+ "mode": "esp32-live",
+ "sim_time_s": 111.4,
+ "frames_processed": 0,
+ "markers": 0,
+ "plants_flagged": 0,
+ "detections_csv": "detections_20261126_230457.csv",
+ "markers_list": []
+}

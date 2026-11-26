@@ -1,0 +1,85 @@
+#VRML_SIM R2025a utf8
+# template language: javascript
+# license: MIT
+# Ground-truth pest placed on a cotton plant canopy.
+#  - type "bollworm"      : orange segmented caterpillar
+#  - type "pink_bollworm" : pink segmented caterpillar
+#  - type "aphid"         : colony of small yellow aphids
+# If `textureUrl` is set (e.g. a real photo of the pest, PNG with alpha), the pest is
+# drawn as a flat textured patch instead. Use this for hardware-in-the-loop runs so
+# the ESP32 model sees something closer to its training data.
+
+PROTO PestBug [
+  field SFVec3f    translation 0 0 0
+  field SFRotation rotation    0 0 1 0
+  field SFString   name        "pest"
+  field SFString   type        "bollworm"
+  field SFFloat    size        0.10       # body length / patch size in metres
+  field MFString   textureUrl  []
+  field SFInt32    seed        1
+]
+{
+  %<
+    let s = (fields.seed.value % 2147483646) + 1;
+    function rnd() { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }
+    const type = fields.type.value;
+    const L = fields.size.value;
+    const f = (x) => x.toFixed(4);
+    const tex = fields.textureUrl.value;
+    let col = [1.0, 0.36, 0.0];
+    if (type === 'pink_bollworm') col = [1.0, 0.35, 0.75];
+    if (type === 'aphid') col = [1.0, 0.92, 0.1];
+  >%
+  Pose {
+    translation IS translation
+    rotation IS rotation
+    children [
+    %< if (tex.length > 0) { >%
+      Shape {
+        appearance PBRAppearance {
+          baseColorMap ImageTexture { url [ %<= tex.map(u => '"' + u + '"').join(' ') >% ] }
+          roughness 1 metalness 0
+        }
+        geometry Plane { size %<= f(L) >% %<= f(L) >% }
+      }
+    %< } else if (type === 'aphid') { >%
+      %< for (let i = 0; i < 14; i++) {
+           const a = rnd() * 6.2832, rr = rnd() * L * 0.5;
+      >%
+      Pose {
+        translation %<= f(Math.cos(a) * rr) >% %<= f(Math.sin(a) * rr) >% 0
+        children [
+          Shape {
+            appearance DEF APHID_APP PBRAppearance {
+              baseColor %<= col.join(' ') >% emissiveColor %<= col.map(c => f(c * 0.5)).join(' ') >%
+              roughness 0.7 metalness 0
+            }
+            geometry Sphere { radius %<= f(L * 0.09) >% subdivision 1 }
+          }
+        ]
+      }
+      %< } >%
+    %< } else { >%
+      # segmented caterpillar lying along local x
+      %< for (let i = 0; i < 6; i++) {
+           const x = (i / 5 - 0.5) * L;
+           const y = Math.sin(i * 1.1) * L * 0.08;
+           const rad = L * (i === 5 ? 0.13 : 0.11);
+      >%
+      Pose {
+        translation %<= f(x) >% %<= f(y) >% 0
+        children [
+          Shape {
+            appearance DEF WORM_APP PBRAppearance {
+              baseColor %<= col.join(' ') >% emissiveColor %<= col.map(c => f(c * 0.5)).join(' ') >%
+              roughness 0.6 metalness 0
+            }
+            geometry Sphere { radius %<= f(rad) >% subdivision 1 }
+          }
+        ]
+      }
+      %< } >%
+    %< } >%
+    ]
+  }
+}

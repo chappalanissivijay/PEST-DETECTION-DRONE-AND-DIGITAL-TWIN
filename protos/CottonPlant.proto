@@ -1,0 +1,90 @@
+#VRML_SIM R2025a utf8
+# template language: javascript
+# license: MIT
+# A lightweight procedural cotton plant (stem, lobed leaves, open white bolls and
+# green unopened bolls). Geometry is randomised from `seed` so every plant in the
+# field looks slightly different while staying cheap to render.
+
+PROTO CottonPlant [
+  field SFVec3f    translation 0 0 0
+  field SFRotation rotation    0 0 1 0
+  field SFString   name        "cotton plant"
+  field SFFloat    height      1.0        # plant height in metres
+  field SFFloat    spread      0.32       # canopy radius in metres
+  field SFInt32    seed        1          # randomisation seed
+  field SFInt32    leaves      9
+  field SFInt32    bolls       4
+  field SFColor    leafColor   0.16 0.42 0.12
+]
+{
+  %<
+    let s = (fields.seed.value % 2147483646) + 1;
+    function rnd() { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }
+    const h = fields.height.value;
+    const r = fields.spread.value;
+    const lc = fields.leafColor.value;
+    const nLeaves = fields.leaves.value;
+    const nBolls = fields.bolls.value;
+    const f = (x) => x.toFixed(4);
+  >%
+  Pose {
+    translation IS translation
+    rotation IS rotation
+    children [
+      # main stem
+      Pose {
+        translation 0 0 %<= f(h * 0.45) >%
+        children [
+          Shape {
+            appearance DEF STEM_APP PBRAppearance { baseColor 0.35 0.25 0.15 roughness 1 metalness 0 }
+            geometry Cylinder { height %<= f(h * 0.9) >% radius 0.012 subdivision 6 }
+          }
+        ]
+      }
+      # leaves: flattened, tilted ellipsoids arranged in a loose spiral
+      %< for (let i = 0; i < nLeaves; i++) {
+           const a = i * 2.39996 + rnd() * 0.6;            // golden-angle spiral
+           const t = 0.35 + 0.65 * (i / Math.max(1, nLeaves - 1));
+           const rr = r * (0.35 + 0.65 * rnd()) * (1.1 - 0.4 * t);
+           const z = h * (0.35 + 0.6 * t) + (rnd() - 0.5) * 0.06;
+           const sz = 0.07 + 0.05 * rnd();
+           const shade = 0.85 + 0.3 * rnd();
+      >%
+      Transform {
+        translation %<= f(Math.cos(a) * rr) >% %<= f(Math.sin(a) * rr) >% %<= f(z) >%
+        rotation 0 0 1 %<= f(a) >%
+        scale 1.6 1 0.22
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor %<= f(Math.min(1, lc.r * shade)) >% %<= f(Math.min(1, lc.g * shade)) >% %<= f(Math.min(1, lc.b * shade)) >%
+              roughness 0.9 metalness 0
+            }
+            geometry Sphere { radius %<= f(sz) >% subdivision 1 }
+          }
+        ]
+      }
+      %< } >%
+      # bolls: mix of open (white fluffy) and closed (green) bolls near the top
+      %< for (let i = 0; i < nBolls; i++) {
+           const a = rnd() * 6.2832;
+           const rr = r * (0.2 + 0.55 * rnd());
+           const z = h * (0.55 + 0.4 * rnd());
+           const open = rnd() < 0.7;
+      >%
+      Pose {
+        translation %<= f(Math.cos(a) * rr) >% %<= f(Math.sin(a) * rr) >% %<= f(z) >%
+        children [
+          Shape {
+            appearance PBRAppearance {
+              %< if (open) { >% baseColor 0.97 0.97 0.95 roughness 1 metalness 0
+              %< } else { >% baseColor 0.35 0.55 0.2 roughness 0.8 metalness 0 %< } >%
+            }
+            geometry Sphere { radius %<= open ? '0.04' : '0.028' >% subdivision 1 }
+          }
+        ]
+      }
+      %< } >%
+    ]
+  }
+}
